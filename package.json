@@ -1,0 +1,26 @@
+{
+  "name": "typescript-mdns-peer-discovery-demo",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "concurrently -k -n alpha,beta -c blue,green \"pnpm peer:alpha\" \"pnpm peer:beta\"",
+    "peer:alpha": "tsx src/index.ts --name alpha --port 4101",
+    "peer:beta": "tsx src/index.ts --name beta --port 4102",
+    "single": "tsx src/index.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "bonjour-service": "^1.4.3"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.15",
+    "concurrently": "^9.2.1",
+    "tsx": "^4.20.3",
+    "typescript": "^5.9.2"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "packageManager": "pnpm@10.14.0"
+}
